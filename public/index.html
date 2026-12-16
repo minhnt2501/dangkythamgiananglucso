@@ -100,6 +100,47 @@ input:not([type=radio]):not([type=checkbox]):focus-visible,#classToggle:focus-vi
 #classPanel{border:1px solid rgba(255,255,255,.52)!important;background:rgba(236,235,248,.18)!important}
 @media(max-width:820px){input:not([type=radio]):not([type=checkbox]),#classToggle,.choices,#classList button{-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}.choices span{min-height:46px}}
 @media(prefers-reduced-transparency:reduce){input:not([type=radio]):not([type=checkbox]),#classToggle,.choices,#classList button{background:#ecebf8!important;backdrop-filter:none;-webkit-backdrop-filter:none}}
+
+/* V21: dark optical glass, based on the approved 16:9 concept */
+:root{--ink:#f7f5ff;--violet:#2b0090;--gold:#febc00}
+body{background-color:#080e29;background-image:linear-gradient(120deg,rgba(8,12,38,.72),rgba(10,23,61,.62)),url('/background.webp');color:#f7f5ff}
+/* Darken the moving video while retaining the user's original motion asset. */
+#videoBg{filter:brightness(.48) saturate(1.2) hue-rotate(12deg)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 80% 10%,rgba(0,207,229,.17),transparent 50%),radial-gradient(ellipse at 12% 85%,rgba(100,42,224,.22),transparent 54%),linear-gradient(115deg,rgba(5,9,34,.47),rgba(7,19,50,.17))}
+header,main{z-index:1;border-radius:36px;border:1px solid rgba(216,232,255,.35);box-shadow:inset 0 1px 1px rgba(255,255,255,.4),inset 0 -1px 2px rgba(202,164,255,.19),0 18px 46px rgba(0,5,24,.28);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%)}
+header{background:linear-gradient(135deg,rgba(9,18,57,.43),rgba(20,15,78,.16));display:flex;flex-direction:column;justify-content:center}
+header h1{font-weight:760;letter-spacing:-.05em;text-shadow:0 2px 18px rgba(0,0,0,.2)}
+header p,header .phu{color:#f0efff}
+main{background:linear-gradient(138deg,rgba(207,223,255,.17),rgba(66,98,157,.13) 48%,rgba(153,112,223,.16));color:#f7f5ff}
+header::before,main::before{background:linear-gradient(132deg,rgba(255,255,255,.2),transparent 25%,transparent 75%,rgba(208,184,255,.09));box-shadow:inset 1px 1px 1px rgba(255,255,255,.57),inset -1px -1px 2px rgba(232,206,255,.22)}
+h2,label,legend{color:#faf9ff;text-shadow:0 1px 5px rgba(0,8,35,.35)}
+b{color:#ff829a}
+input:not([type=radio]):not([type=checkbox]),#classToggle,.choices,#classList button{background:linear-gradient(145deg,rgba(234,245,255,.17),rgba(205,221,255,.075))!important;border:1px solid rgba(226,240,255,.46)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.42),inset 0 -1px 2px rgba(190,221,255,.11),0 5px 14px rgba(0,8,39,.17)!important;-webkit-backdrop-filter:blur(13px) saturate(145%);backdrop-filter:blur(13px) saturate(145%);color:#fff!important}
+input:not([type=radio]):not([type=checkbox]){color-scheme:dark;border-radius:22px!important}
+input::placeholder{color:rgba(250,250,255,.74)}
+.choices{border-radius:999px!important;padding:5px!important;gap:4px!important}
+.choices span{color:#f8f6ff!important;background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;font-weight:650}
+.choices label:hover span{background:rgba(255,255,255,.12)!important}
+.choices input:checked+span,.choices label:hover input:checked+span{color:white!important;background:linear-gradient(145deg,#7939e7,#3905a4)!important;border:1px solid rgba(226,188,255,.62)!important;box-shadow:inset 0 1px 2px rgba(255,255,255,.43),0 0 15px rgba(132,70,255,.42),0 3px 10px rgba(24,0,70,.25)!important}
+#classToggle{color:#fff!important}
+#classPanel{background:rgba(23,28,77,.74)!important;border:1px solid rgba(227,236,255,.35)!important}
+#classList button[aria-pressed=true]{background:#4b16bd!important;color:#fff!important}
+#submit{color:#2b0968!important;background:linear-gradient(160deg,#ffe59d,#febc00 85%)!important;border:1px solid rgba(255,246,209,.9)!important;box-shadow:inset 0 2px 2px rgba(255,255,255,.8),0 0 21px rgba(254,188,0,.25),0 9px 20px rgba(0,0,0,.21)!important}
+#error{color:#ffd3d9;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+input:focus-visible,button:focus-visible,.choices input:focus-visible+span{outline:2px solid #e4c4ff!important;outline-offset:3px!important}
+@media(max-width:820px){body{background-attachment:scroll}header{background:rgba(12,18,59,.68)}main{background:rgba(18,28,73,.63);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}header,main{border-radius:27px}}
+@media(prefers-reduced-transparency:reduce){header{background:#101b47!important}main{background:#1c2c58!important}input:not([type=radio]):not([type=checkbox]),#classToggle,.choices{background:#344675!important}}
+
+/* V22: gentpan/liquidglass progressive enhancement */
+:root{--lg-accent:#a77aff;--lg-surface:transparent;--lg-tint:rgba(223,231,255,.13);--lg-text:#fff;--lg-on-glass:#fff;--lg-fallback:blur(14px) saturate(1.5)}
+.lg-enhanced .choices.lg-native-hidden{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;padding:0!important;border:0!important;opacity:0!important;pointer-events:none!important}
+.lg-enhanced .lg-segment-wrap{display:block;min-width:0;width:100%;--lg-track:rgba(235,240,255,.18);--lg-indicator:rgba(140,88,240,.66)}
+.lg-enhanced lg-segmented{display:block;width:100%;min-height:52px;--lg-accent:#e6c8ff;--lg-text:#fff;--lg-on-glass:#fff}
+.lg-enhanced lg-segmented button{font:650 15px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:inherit}
+.lg-enhanced lg-button#glassSubmit{display:block;width:100%;min-height:56px;--lg-accent:#febc00;--lg-text:#2b0090;--lg-on-glass:#2b0090;--lg-tint:rgba(254,188,0,.63);--lg-tint-strong:rgba(254,188,0,.8);cursor:pointer;text-align:center}
+.lg-enhanced #submit.lg-native-hidden{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;clip-path:inset(50%)!important}
+.lg-enhanced lg-button#glassSubmit[aria-disabled="true"]{opacity:.6;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.lg-enhanced lg-segmented,.lg-enhanced lg-button{transition:none!important}}
 </style></head><body>
 <video id="videoBg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="/background.mp4" type="video/mp4"></video>
 <div id="videoStatus" role="status" hidden></div>
@@ -161,4 +202,45 @@ $('form').addEventListener('submit',async e=>{
   document.addEventListener('visibilitychange',syncVideo);
   syncVideo();
 })();
-</script></body></html>
+</script><script type="module">
+// Progressive enhancement: the original native controls remain the fallback.
+try {
+  await import('https://liquidglass.dev/lib/components.js');
+  await Promise.all(['lg-segmented','lg-button'].map(tag=>customElements.whenDefined(tag)));
+  const form=document.getElementById('form');
+  // Only radio groups are upgraded. Checkbox groups retain independent multi-selection.
+  for (const group of form.querySelectorAll('.choices')) {
+    const radios=[...group.querySelectorAll('input[type="radio"]')];
+    if (!radios.length) continue;
+    const wrap=document.createElement('div');wrap.className='lg-segment-wrap';
+    const glass=document.createElement('lg-segmented');
+    glass.setAttribute('label',group.closest('fieldset')?.querySelector('legend')?.textContent?.replace('*','').trim()||'Lựa chọn');
+    for(const radio of radios){
+      const btn=document.createElement('button');btn.type='button';btn.value=radio.value;
+      btn.textContent=radio.closest('label')?.querySelector('span')?.textContent||radio.value;
+      glass.appendChild(btn);
+    }
+    const selected=radios.find(r=>r.checked);
+    if(selected)glass.value=selected.value;
+    glass.addEventListener('change',e=>{
+      const value=e.detail?.value??glass.value;
+      const radio=radios.find(r=>r.value===value);
+      if(radio){radio.checked=true;radio.dispatchEvent(new Event('change',{bubbles:true}));}
+    });
+    radios.forEach(r=>r.addEventListener('change',()=>{if(r.checked&&glass.value!==r.value)glass.value=r.value;}));
+    group.insertAdjacentElement('afterend',wrap);wrap.appendChild(glass);group.classList.add('lg-native-hidden');
+    form.addEventListener('reset',()=>queueMicrotask(()=>{glass.value='';}));
+  }
+  const submit=document.getElementById('submit');
+  const glassSubmit=document.createElement('lg-button');glassSubmit.id='glassSubmit';glassSubmit.setAttribute('tone','tinted');glassSubmit.textContent='Gửi đăng ký';
+  submit.insertAdjacentElement('afterend',glassSubmit);
+  glassSubmit.addEventListener('click',()=>{if(!submit.disabled)form.requestSubmit(submit)});
+  const sync=()=>{glassSubmit.textContent=submit.textContent;glassSubmit.setAttribute('aria-disabled',String(submit.disabled));};
+  new MutationObserver(sync).observe(submit,{attributes:true,childList:true,characterData:true,subtree:true});sync();
+  submit.classList.add('lg-native-hidden');
+  document.documentElement.classList.add('lg-enhanced');
+} catch (error) {
+  console.warn('Liquid Glass unavailable; native controls remain active.',error);
+}
+</script>
+</body></html>
