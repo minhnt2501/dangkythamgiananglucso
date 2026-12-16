@@ -23,13 +23,13 @@ export default async function handler(req,res){
     if(senior&&!bang.length)return res.status(400).json({ok:false,error:'Vui lòng chọn ít nhất một bảng thi.'});
     if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return res.status(400).json({ok:false,error:'Email không hợp lệ.'});
     if(sdt&&!/^0\d{9}$/.test(sdt))return res.status(400).json({ok:false,error:'Số điện thoại phải có 10 chữ số, bắt đầu bằng 0.'});
-    const {GOOGLE_SHEET_ID,GOOGLE_SERVICE_ACCOUNT_EMAIL,GOOGLE_PRIVATE_KEY,GOOGLE_SHEET_TAB='DangKy'}=process.env;
+    const {GOOGLE_SHEET_ID,GOOGLE_SERVICE_ACCOUNT_EMAIL,GOOGLE_PRIVATE_KEY,GOOGLE_SHEET_TAB=''}=process.env;
     if(!GOOGLE_SHEET_ID||!GOOGLE_SERVICE_ACCOUNT_EMAIL||!GOOGLE_PRIVATE_KEY)throw new Error('Missing Google Sheets credentials');
     const auth=new google.auth.JWT({email:GOOGLE_SERVICE_ACCOUNT_EMAIL,key:GOOGLE_PRIVATE_KEY.replace(/\\n/g,'\n'),scopes:['https://www.googleapis.com/auth/spreadsheets']});
     const sheets=google.sheets({version:'v4',auth});
     const now=new Date().toLocaleString('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'});
     const row=[now,hoTen,gioiTinh,ngaySinh,lop,email,sdt,senior?bang.join(', '):'B',ngonNgu].map(x=>safe(String(x)));
-    const tab="'"+GOOGLE_SHEET_TAB.replace(/'/g,"''")+"'!A:I";
+    const tab=GOOGLE_SHEET_TAB ? "'"+GOOGLE_SHEET_TAB.replace(/'/g,"''")+"'!A:I" : "A:I";
     await sheets.spreadsheets.values.append({spreadsheetId:GOOGLE_SHEET_ID,range:tab,valueInputOption:'RAW',insertDataOption:'INSERT_ROWS',requestBody:{values:[row]}});
     return res.status(200).json({ok:true,ten:hoTen});
   }catch(err){console.error('Registration error',err.message);return res.status(500).json({ok:false,error:'Chưa lưu được đăng ký. Vui lòng thử lại sau.'});}
