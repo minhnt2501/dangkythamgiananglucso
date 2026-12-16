@@ -156,6 +156,18 @@ input:focus-visible,button:focus-visible,.choices input:focus-visible+span{outli
 #classList button[aria-pressed=true]{background:linear-gradient(145deg,#7939e7,#3905a4)!important;color:white!important}
 #classSearch{height:46px!important;border-radius:15px!important}
 @media(max-width:520px){#classList{grid-template-columns:repeat(auto-fill,minmax(66px,1fr))!important}.choices label span{font-size:.88rem!important}}
+
+/* V23 genuine gentpan/liquidglass components, with native radio fallback */
+:root{--lg-accent:#c7a4ff;--lg-surface:transparent;--lg-track:rgba(223,231,255,.13);--lg-tint:rgba(176,157,234,.17);--lg-text:#fff;--lg-on-glass:#fff;--lg-fallback:blur(13px) saturate(1.5)}
+.glass-segment{display:block;width:100%;min-width:0;--lg-track:rgba(218,229,255,.15);--lg-tint:rgba(176,145,240,.24);--lg-accent:#dfbfff}
+.glass-segment lg-segmented{display:block;width:100%;min-height:54px;color:#fff}
+.glass-segment lg-segmented>button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;margin:0;border:0;background:none;color:#fff;font:650 15px/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;white-space:normal}
+.glass-submit{display:block;width:100%;--lg-accent:#febc00;--lg-tint:rgba(254,188,0,.6);--lg-tint-strong:rgba(254,188,0,.8);--lg-text:#2b0090;--lg-on-glass:#2b0090}
+.glass-submit lg-button{display:block;width:100%;min-height:56px;font:750 17px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.glass-submit[aria-disabled=true]{opacity:.55;pointer-events:none}
+/* hidden is a real display:none, unlike the previous 1px clipped controls */
+.choices[hidden],#submit[hidden]{display:none!important}
+@media(max-width:520px){.glass-segment lg-segmented>button{font-size:14px;padding:8px 5px}}
 </style></head><body>
 <video id="videoBg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="/background.mp4" type="video/mp4"></video>
 <div id="videoStatus" role="status" hidden></div>
@@ -217,5 +229,60 @@ $('form').addEventListener('submit',async e=>{
   document.addEventListener('visibilitychange',syncVideo);
   syncVideo();
 })();
+</script>
+<script type="module">
+// Load the real components from gentpan/liquidglass; preserve the original form on failure.
+try {
+  await import('https://liquidglass.dev/lib/components.js');
+  await Promise.all(['lg-segmented','lg-button'].map(x=>customElements.whenDefined(x)));
+  const form=document.getElementById('form');
+  const enhanced=[];
+  for (const fieldset of form.querySelectorAll('fieldset')) {
+    const group=fieldset.querySelector('.choices');
+    if(!group)continue;
+    const radios=[...group.querySelectorAll('input[type="radio"]')];
+    if(radios.length!==2)continue;
+    const wrap=document.createElement('div');wrap.className='glass-segment';
+    const glass=document.createElement('lg-segmented');
+    glass.setAttribute('label',fieldset.querySelector('legend')?.textContent?.replace('*','').trim()||'Lựa chọn');
+    for(const radio of radios){
+      const option=document.createElement('button');option.type='button';option.value=radio.value;
+      option.textContent=radio.nextElementSibling?.textContent||radio.value;
+      glass.appendChild(option);
+    }
+    wrap.appendChild(glass);group.after(wrap);
+    const selected=radios.find(r=>r.checked);
+    if(selected)glass.value=selected.value;
+    glass.addEventListener('change',e=>{
+      const value=e.detail?.value??glass.value;
+      const radio=radios.find(r=>r.value===value);
+      if(!radio)return;
+      radio.checked=true;
+      radio.dispatchEvent(new Event('change',{bubbles:true}));
+    });
+    radios.forEach(r=>r.addEventListener('change',()=>{if(r.checked&&glass.value!==r.value)glass.value=r.value}));
+    // Native controls stay enabled for FormData, but cannot block focus while hidden.
+    radios.forEach(r=>r.required=false);
+    group.hidden=true;
+    enhanced.push({radios,glass});
+  }
+  const submit=document.getElementById('submit');
+  const wrapper=document.createElement('div');wrapper.className='glass-submit';
+  const button=document.createElement('lg-button');button.setAttribute('tone','tinted');button.textContent='Gửi đăng ký';
+  wrapper.appendChild(button);submit.after(wrapper);
+  button.addEventListener('click',()=>{
+    if(submit.disabled)return;
+    const missing=enhanced.find(({radios})=>!radios.some(r=>r.checked));
+    if(missing){
+      document.getElementById('error').textContent='Vui lòng chọn giới tính và ngôn ngữ bài thi.';
+      missing.glass.focus?.();return;
+    }
+    form.requestSubmit(submit);
+  });
+  const sync=()=>{button.textContent=submit.textContent;wrapper.setAttribute('aria-disabled',String(submit.disabled))};
+  new MutationObserver(sync).observe(submit,{attributes:true,childList:true,subtree:true});sync();
+  submit.hidden=true;
+  form.addEventListener('reset',()=>queueMicrotask(()=>enhanced.forEach(({glass})=>{glass.value=''})));
+} catch(e){console.warn('Liquid Glass component unavailable; using native controls.',e)}
 </script>
 </body></html>
