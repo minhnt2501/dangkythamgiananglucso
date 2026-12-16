@@ -46,10 +46,11 @@ input:focus-visible,button:focus-visible,.choices input:focus-visible+span{outli
 .lg-ready .choices.lg-source{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);opacity:0}
 lg-segmented{display:flex;width:100%;--lg-radius:999px;--lg-radius-sm:999px;--lg-track:rgba(225,235,255,.16);--lg-surface:rgba(167,130,245,.34);--lg-accent:#fff;--lg-text-muted:#f7f5ff;--lg-focus:#e4c4ff}
 lg-segmented>.lg-seg__option,lg-segmented .lg-refract>.lg-seg__option{flex:1 1 0;min-width:0;height:44px;line-height:44px;margin:0;font-size:15px;font-weight:650}
-lg-segmented>.lg-seg__option[aria-checked="true"]{color:transparent}
-lg-segmented.unset .lg-refract,lg-segmented.unset .lg-lens-shadow{visibility:hidden}
-lg-button{display:block;width:100%;margin-top:28px;--lg-tint:rgba(254,188,0,.88);--lg-text:#2b0090}
-lg-button .lg-button__el{width:100%;min-height:56px;font-weight:750;font-size:17px;color:#2b0090;text-shadow:none;cursor:pointer}
+lg-segmented:not(.unset)>.lg-seg__option[aria-checked="true"]{color:transparent}
+lg-segmented.unset .lg-refract,lg-segmented.unset .lg-lens-shadow{visibility:hidden!important;opacity:0!important}
+lg-segmented.unset .lg-refract *{visibility:hidden!important}
+lg-button{display:block;width:100%;margin-top:28px;--lg-tint:rgba(254,188,0,.28);--lg-text:#fff}
+lg-button .lg-button__el{width:100%;min-height:56px;font-weight:750;font-size:17px;color:#fff;text-shadow:0 1px 3px rgba(40,10,0,.75);cursor:pointer;border:1px solid rgba(255,225,140,.75);border-radius:999px;background:linear-gradient(160deg,rgba(255,255,255,.38),rgba(254,188,0,.3) 40%,rgba(254,170,0,.42))!important;box-shadow:var(--shine),inset 0 -8px 18px rgba(255,190,20,.45),0 8px 24px rgba(254,170,0,.28)}
 
 @media(max-width:820px){body{display:block;padding:12px}header{position:relative;top:0;height:auto;padding:32px 24px;margin-bottom:12px}main{padding:28px 18px}}
 @media(max-width:520px){.group{grid-template-columns:1fr}}
