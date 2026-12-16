@@ -11,7 +11,7 @@ body{margin:0;min-height:100vh;padding:24px;display:grid;grid-template-columns:m
 /* Hai khung kính lớn: thân trong, viền khúc xạ sáng */
 header,main{position:relative;border:1px solid var(--rim);border-radius:36px;box-shadow:var(--shine),0 24px 60px rgba(0,3,25,.35)}
 header::before,main::before,header::after,main::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1}
-header::before,main::before{background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 32%,rgba(20,20,70,.14) 70%,rgba(255,255,255,.11)),rgba(8,14,45,.3);-webkit-backdrop-filter:blur(7px) saturate(1.8);backdrop-filter:blur(7px) saturate(1.8)}
+header::before,main::before{background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 32%,rgba(20,20,70,.14) 70%,rgba(255,255,255,.11)),rgba(8,14,45,.5);-webkit-backdrop-filter:blur(7px) saturate(1.8);backdrop-filter:blur(7px) saturate(1.8)}
 header::after,main::after{padding:13px;-webkit-backdrop-filter:blur(1px) brightness(1.25) saturate(1.9);backdrop-filter:blur(1px) brightness(1.25) saturate(1.9);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:.75}
 header{position:sticky;top:24px;height:calc(100vh - 48px);display:flex;flex-direction:column;justify-content:center;padding:40px}
 h1{margin:0 0 20px;font-size:clamp(2.5rem,5vw,4.5rem);letter-spacing:-.03em;line-height:1.1}
@@ -48,6 +48,14 @@ input:focus-visible,button:focus-visible,.choices input:focus-visible+span{outli
 #dobPick::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
 .dob:focus-within span{outline:2px solid var(--focus);border-radius:6px}
 
+#gradeList{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:8px;margin-top:12px;padding:0 3px}
+#gradeList button{min-height:44px;border-radius:999px;border:1px solid var(--rim);box-shadow:var(--shine);background:rgba(255,255,255,.08);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+#gradeList button[aria-pressed=true]{background:rgba(167,130,245,.45)}
+#classList p{grid-column:1/-1;margin:4px}
+#boardCD input:checked+span::before{content:"✓";margin-right:6px}
+#result{margin-top:0}#result:focus{outline:none}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;line-height:1.5}dt{opacity:.8}dd{margin:0;font-weight:650;overflow-wrap:anywhere}
+
 /* Liquid Glass (gentpan/liquidglass, MIT) */
 .lg-ready .choices.lg-source{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);opacity:0}
 lg-segmented{display:flex;width:100%;--lg-radius:999px;--lg-radius-sm:999px;--lg-track:rgba(225,235,255,.16);--lg-surface:rgba(167,130,245,.34);--lg-accent:#fff;--lg-text-muted:#f7f5ff;--lg-focus:#e4c4ff}
@@ -61,6 +69,14 @@ lg-button .lg-button__el{width:100%;min-height:56px;font-weight:750;font-size:17
 /* kính không màu cho nút chưa chọn */
 lg-segmented>.lg-seg__option,.choices span{border:1px solid var(--rim);border-radius:999px;background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 45%,rgba(255,255,255,.12));box-shadow:var(--shine),0 4px 12px rgba(0,5,30,.14)}
 @media(max-width:820px){body{display:block;padding:12px}header{position:relative;top:0;height:auto;padding:32px 24px;margin-bottom:12px}main{padding:28px 18px}}
+@media(max-width:820px){header{padding:20px}header h1{margin-bottom:8px;font-size:2.1rem}header p{margin:6px 0 0;line-height:1.45;font-size:.9rem}header::after,main::after{padding:6px}}
+/* ô nhập phẳng và lõm, chỉ nút bấm mới bóng nổi */
+input:not([type=radio]):not([type=checkbox]),#classToggle{box-shadow:inset 0 2px 6px rgba(0,3,25,.3);border-color:rgba(255,255,255,.3);background:rgba(6,10,38,.3)}
+#classToggle{display:flex;justify-content:space-between;align-items:center}#classToggle::after{content:"▾"}
+/* nút gửi vàng đặc */
+#submit,lg-button .lg-button__el{background:linear-gradient(#ffda55,#febc00)!important;color:#22006e;text-shadow:none;box-shadow:var(--shine),0 8px 24px rgba(254,188,0,.4)}
+header::before{background:rgba(8,14,45,.62)}
+@media(max-width:820px){header{padding:14px 18px}header h1{margin-bottom:4px;font-size:1.8rem}header p{margin:4px 0 0;font-size:.875rem}header p.phu{font-size:.78rem;line-height:1.4}}
 @media(max-width:520px){.group{grid-template-columns:1fr}}
 @media(prefers-reduced-transparency:reduce){header,main,#classPanel{background:#1c2c58}}
 </style>
@@ -73,11 +89,11 @@ lg-segmented>.lg-seg__option,.choices span{border:1px solid var(--rim);border-ra
 <div class="wide"><label for="name">Họ và tên <b>*</b></label><input id="name" name="hoTen" required maxlength="100" autocomplete="name"></div>
 <fieldset><legend>Giới tính <b>*</b></legend><div class="choices"><label><input type="radio" name="gioiTinh" value="Nam" required><span>Nam</span></label><label><input type="radio" name="gioiTinh" value="Nữ"><span>Nữ</span></label></div></fieldset>
 <div><label for="dob">Ngày sinh <b>*</b></label><div class="dob"><input type="text" id="dob" placeholder="dd/mm/yyyy" inputmode="numeric" maxlength="10" autocomplete="bday" required><span aria-hidden="true">📅</span><input type="date" id="dobPick" aria-label="Chọn ngày sinh trên lịch" min="2000-01-01"></div><input type="hidden" id="dobValue" name="ngaySinh"></div>
-<div class="wide"><label for="classToggle">Lớp <b>*</b></label><button type="button" id="classToggle" aria-expanded="false" aria-controls="classPanel">Chọn lớp</button><div id="classPanel" hidden><input id="classSearch" placeholder="Tìm lớp, ví dụ: 10I" aria-label="Tìm lớp" autocomplete="off"><div id="classList"></div></div><input type="hidden" id="classValue" name="lop"></div></div>
+<div class="wide"><label for="classToggle">Lớp <b>*</b></label><button type="button" id="classToggle" aria-expanded="false" aria-controls="classPanel">Chọn lớp</button><div id="classPanel" hidden><input id="classSearch" placeholder="Tìm lớp, ví dụ: 10I" aria-label="Tìm lớp" autocomplete="off"><div id="gradeList" role="group" aria-label="Chọn khối"></div><div id="classList"></div></div><input type="hidden" id="classValue" name="lop"></div></div>
 <h2>Thông tin liên hệ</h2><div class="group"><div class="wide"><label for="email">Email phụ huynh (hoặc học sinh)</label><input type="email" id="email" name="email"></div><div class="wide"><label for="phone">SĐT liên hệ phụ huynh (hoặc học sinh)</label><input type="tel" id="phone" name="sdt" inputmode="numeric" pattern="0[0-9]{9}" title="10 chữ số, bắt đầu bằng 0"></div></div>
 <div id="boards" hidden><h2>Bảng thi</h2><div class="group"><p class="wide" id="boardB">Bảng B: Kỹ năng số</p><fieldset class="wide" id="boardCD"><legend>Chọn 1 hoặc cả 2 bảng <b>*</b></legend><div class="choices"><label><input type="checkbox" name="bang" value="C"><span>Bảng C: Tin học ứng dụng</span></label><label><input type="checkbox" name="bang" value="D"><span>Bảng D: Năng lực trí tuệ nhân tạo</span></label></div></fieldset></div></div>
 <h2>Bài thi Vòng 2, Vòng 3</h2><div class="group"><fieldset class="wide"><legend>Ngôn ngữ bài thi <b>*</b></legend><div class="choices"><label><input type="radio" name="ngonNgu" value="Tiếng Việt" required><span>Tiếng Việt</span></label><label><input type="radio" name="ngonNgu" value="Tiếng Anh"><span>Tiếng Anh</span></label></div></fieldset></div>
-<button id="submit" type="submit">Gửi đăng ký</button><p id="error" role="alert"></p></form><section id="done" role="status" hidden><h2 id="result"></h2></section></main>
+<button id="submit" type="submit">Gửi đăng ký</button><p id="error" role="alert"></p></form><section id="done" role="status" hidden><h2 id="result" tabindex="-1"></h2><p id="note" hidden></p><dl id="info"></dl></section></main>
 <!-- Visual in this file was generated with Microsoft Copilot. -->
 <!-- Visual in this file was generated with Microsoft Copilot. -->
 <script>
@@ -86,8 +102,10 @@ const $=id=>document.getElementById(id);
 const classes='6N 6T 6V01 6V02 6V1 6V2 6V3 6V4 6V5 6V6 6V7 7N 7T 7V01 7V02 7V1 7V2 7V3 7V4 7V5 7V6 8N 8T 8V01 8V02 8V1 8V2 8V3 8V4 8V5 9N 9T 9V01 9V02 9V1 9V2 9V3 9V4 9V5 10D01 10D4 10D5 10I0 10I1 10I2 10I3 10I4 10V1 10V2 11D3 11D4 11I0 11I1 11I2 11I3 11V1 11V2 12D01 12D4 12D5 12D6 12I0 12I1 12I2 12I3 12V1 12V2'.split(' ');
 function close(){ $('classPanel').hidden=true;$('classToggle').setAttribute('aria-expanded','false') }
 function selectClass(value){$('classValue').value=value;$('classToggle').textContent=value||'Chọn lớp';const senior=parseInt(value,10)>=10;$('boards').hidden=!value;$('boardB').hidden=senior;$('boardCD').hidden=!senior;if(!senior)document.querySelectorAll('[name=bang]').forEach(x=>x.checked=false);$('error').textContent='';close()}
-function render(){const query=$('classSearch').value.replace(/\s/g,'').toUpperCase();const found=classes.filter(x=>x.startsWith(query));const list=$('classList');list.replaceChildren();for(const value of found){const b=document.createElement('button');b.type='button';b.textContent=value;b.setAttribute('aria-pressed',String(value===$('classValue').value));b.addEventListener('click',()=>{selectClass(value);$('classToggle').focus()});list.appendChild(b)}if(!found.length){const p=document.createElement('p');p.textContent='Không tìm thấy lớp.';list.appendChild(p)}}
-$('classToggle').addEventListener('click',()=>{if(!$('classPanel').hidden){close();return}$('classPanel').hidden=false;$('classToggle').setAttribute('aria-expanded','true');$('classSearch').value='';render();$('classSearch').focus()});$('classSearch').addEventListener('input',render);$('classSearch').addEventListener('keydown',e=>{if(e.key==='Escape'){close();$('classToggle').focus()}if(e.key==='Enter'){e.preventDefault();const first=$('classList').querySelector('button');if(first)first.click()}});document.addEventListener('click',e=>{if(!e.target.closest('#classPanel,#classToggle'))close()});
+let grade='';
+for(const g of ['6','7','8','9','10','11','12']){const b=document.createElement('button');b.type='button';b.textContent=b.dataset.grade=g;b.setAttribute('aria-label','Khối '+g);b.addEventListener('click',()=>{grade=g;$('classSearch').value='';render()});$('gradeList').appendChild(b)}
+function render(){const query=$('classSearch').value.replace(/\s/g,'').toUpperCase();const found=classes.filter(x=>query?x.startsWith(query):String(parseInt(x,10))===grade);const list=$('classList');list.replaceChildren();document.querySelectorAll('#gradeList button').forEach(b=>b.setAttribute('aria-pressed',String(!query&&b.dataset.grade===grade)));for(const value of found){const b=document.createElement('button');b.type='button';b.textContent=value;b.setAttribute('aria-pressed',String(value===$('classValue').value));b.addEventListener('click',()=>{selectClass(value);$('classToggle').focus()});list.appendChild(b)}if(!found.length){const p=document.createElement('p');p.textContent=query||grade?'Không tìm thấy lớp.':'Chọn khối để xem danh sách lớp.';list.appendChild(p)}}
+$('classToggle').addEventListener('click',()=>{if(!$('classPanel').hidden){close();return}$('classPanel').hidden=false;$('classToggle').setAttribute('aria-expanded','true');$('classSearch').value='';grade=$('classValue').value?String(parseInt($('classValue').value,10)):'';render();if(matchMedia('(pointer:fine)').matches)$('classSearch').focus()});$('classSearch').addEventListener('input',render);$('classSearch').addEventListener('keydown',e=>{if(e.key==='Escape'){close();$('classToggle').focus()}if(e.key==='Enter'){e.preventDefault();const first=$('classList').querySelector('button');if(first&&$('classSearch').value.trim())first.click()}});document.addEventListener('click',e=>{if(!e.target.closest('#classPanel,#classToggle'))close()});
 const dob=$('dob'),pick=$('dobPick'),dobValue=$('dobValue');
 const now=new Date();pick.max=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
 function checkDob(){
@@ -110,20 +128,34 @@ dob.addEventListener('blur',()=>{dob.value=dob.value.replace(/\b(\d)\//g,'0$1/')
 pick.addEventListener('click',()=>{try{pick.showPicker()}catch{}});
 pick.addEventListener('change',()=>{dob.value=pick.value?pick.value.split('-').reverse().join('/'):'';checkDob()});
 $('form').addEventListener('reset',()=>setTimeout(checkDob));
+function missing(area,control){control.focus({preventScroll:true});area.scrollIntoView({block:'center'})}
+function showDone(d,result){
+  const boards=result.boards||[],dup=boards.filter(b=>b.duplicate);
+  const all=boards.length>0&&dup.length===boards.length;
+  $('result').textContent=all?'Bạn đã đăng ký từ trước':'Đăng ký thành công';
+  const note=$('note');
+  note.textContent=all?'Thông tin vừa nhập không được cập nhật. Nếu cần sửa, vui lòng liên hệ người phụ trách.':dup.length?'Bảng '+dup.map(b=>b.board).join(', ')+' đã đăng ký từ trước, phần này không được cập nhật.':'';
+  note.hidden=!note.textContent;
+  const names={B:'Bảng B: Kỹ năng số',C:'Bảng C: Tin học ứng dụng',D:'Bảng D: Năng lực trí tuệ nhân tạo'};
+  const rows=[['Họ và tên',result.ten],['Lớp',d.lop],['Ngày sinh',d.ngaySinh.split('-').reverse().join('/')],['Bảng thi',boards.map(b=>names[b.board]).join(', ')]];
+  if(!all)rows.splice(2,0,['Giới tính',d.gioiTinh]),rows.push(['Ngôn ngữ',d.ngonNgu],['Email',d.email],['SĐT',d.sdt]);
+  $('info').replaceChildren(...rows.filter(r=>r[1]).flatMap(([k,v])=>{const t=document.createElement('dt'),x=document.createElement('dd');t.textContent=k;x.textContent=v;return[t,x]}));
+  $('form').hidden=true;$('done').hidden=false;
+  $('result').focus({preventScroll:true});$('done').scrollIntoView({block:'start'});
+}
 $('form').addEventListener('submit',async e=>{
   e.preventDefault();
   const fd=new FormData($('form'));
   const data=Object.fromEntries(fd);
   data.bang=fd.getAll('bang');
-  if(!data.lop){$('error').textContent='Vui lòng chọn lớp.';return}
-  if(parseInt(data.lop,10)>=10&&!data.bang.length){$('error').textContent='Vui lòng chọn ít nhất một bảng thi.';return}
+  if(!data.lop){$('error').textContent='Vui lòng chọn lớp.';missing($('classToggle'),$('classToggle'));return}
+  if(parseInt(data.lop,10)>=10&&!data.bang.length){$('error').textContent='Vui lòng chọn ít nhất một bảng thi.';missing($('boardCD'),document.querySelector('[name=bang]'));return}
   const btn=$('submit');btn.disabled=true;btn.textContent='Đang gửi…';$('error').textContent='';
   try{
     const response=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
     const result=await response.json();
     if(!response.ok||!result.ok)throw new Error(result.error||'Không thể lưu đăng ký.');
-    $('form').reset();selectClass('');$('form').hidden=true;$('done').hidden=false;
-    $('result').textContent='Bạn '+result.ten+', lớp '+data.lop+' đã đăng ký thành công.';
+    $('form').reset();selectClass('');showDone(data,result);
   }catch(err){$('error').textContent='Chưa gửi được. '+(err.message||'Vui lòng thử lại.');}
   finally{btn.disabled=false;btn.textContent='Gửi đăng ký'}
 });
