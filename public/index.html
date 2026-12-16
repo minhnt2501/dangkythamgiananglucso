@@ -61,6 +61,45 @@ header::before,main::before{background:linear-gradient(135deg,rgba(255,255,255,.
 input:not([type=radio]):not([type=checkbox]),#classToggle{background:rgba(255,255,255,.1)!important;-webkit-backdrop-filter:blur(4px)!important;backdrop-filter:blur(4px)!important}
 @media(max-width:820px){main{background:rgba(236,235,248,.4)!important;-webkit-backdrop-filter:blur(5px)!important;backdrop-filter:blur(5px)!important}header{background:rgba(25,29,104,.48)!important}}
 @media(prefers-reduced-transparency:reduce){main{background:#ecebf8!important}header{background:#2b0090!important}}
+
+/* V20: liquid-glass controls, thin rim, visible selection, no double purple outlines */
+:root{--violet:#2b0090;--gold:#febc00}
+input:not([type=radio]):not([type=checkbox]),#classToggle,.choices,#classList button,#submit{
+  border:1px solid rgba(255,255,255,.48)!important;
+  background:linear-gradient(155deg,rgba(255,255,255,.19),rgba(255,255,255,.055) 65%,rgba(255,255,255,.12))!important;
+  -webkit-backdrop-filter:blur(12px) saturate(155%);backdrop-filter:blur(12px) saturate(155%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(255,255,255,.13),0 5px 15px rgba(18,24,71,.12)!important;
+  outline:none;
+}
+input:not([type=radio]):not([type=checkbox]){border-radius:18px!important;color:#191239;background-color:rgba(255,255,255,.10)!important}
+input:not([type=radio]):not([type=checkbox]):focus-visible,#classToggle:focus-visible,#classList button:focus-visible,#submit:focus-visible{
+  outline:2px solid rgba(43,0,144,.65)!important;outline-offset:2px!important;
+  border-color:rgba(255,255,255,.8)!important;
+}
+.choices{border-radius:999px!important;padding:5px!important;gap:6px!important;background:rgba(255,255,255,.12)!important}
+.choices label{min-width:0}
+.choices span{border-radius:999px!important;min-height:43px;display:flex;align-items:center;justify-content:center;
+  padding:9px 12px;color:#28105c;font-weight:650;border:1px solid transparent;
+  background:transparent!important;box-shadow:none!important;transition:background .2s ease,box-shadow .2s ease,color .2s ease,transform .2s ease}
+.choices label:hover span{background:rgba(255,255,255,.18)!important}
+.choices input:checked+span,.choices label:hover input:checked+span{
+  color:#fff!important;background:linear-gradient(150deg,rgba(84,49,173,.97),rgba(43,0,144,.97))!important;
+  border-color:rgba(255,255,255,.45)!important;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.32),0 3px 9px rgba(43,0,144,.24)!important;
+}
+.choices input:focus-visible+span{outline:2px solid rgba(43,0,144,.8)!important;outline-offset:2px!important}
+#classToggle{border-radius:999px!important;color:#2b0090!important;font-weight:700!important}
+#classToggle:hover,#classList button:hover{background:rgba(255,255,255,.29)!important}
+#classList button{border-radius:999px!important;color:#2b0090!important;font-weight:650}
+#classList button[aria-pressed=true]{background:#2b0090!important;color:#fff!important}
+#submit{border-radius:999px!important;color:#2b0090!important;font-weight:750!important;
+  background:linear-gradient(155deg,rgba(255,223,128,.97),rgba(254,188,0,.95))!important;
+  border:1px solid rgba(255,255,255,.82)!important;
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.75),0 7px 18px rgba(32,19,84,.18)!important}
+#submit:hover:not(:disabled){filter:brightness(1.05)}
+#classPanel{border:1px solid rgba(255,255,255,.52)!important;background:rgba(236,235,248,.18)!important}
+@media(max-width:820px){input:not([type=radio]):not([type=checkbox]),#classToggle,.choices,#classList button{-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}.choices span{min-height:46px}}
+@media(prefers-reduced-transparency:reduce){input:not([type=radio]):not([type=checkbox]),#classToggle,.choices,#classList button{background:#ecebf8!important;backdrop-filter:none;-webkit-backdrop-filter:none}}
 </style></head><body>
 <video id="videoBg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="/background.mp4" type="video/mp4"></video>
 <div id="videoStatus" role="status" hidden></div>
