@@ -2,7 +2,6 @@ import { google } from 'googleapis';
 
 const CLASSES = new Set('6N 6T 6V01 6V02 6V1 6V2 6V3 6V4 6V5 6V6 6V7 7N 7T 7V01 7V02 7V1 7V2 7V3 7V4 7V5 7V6 8N 8T 8V01 8V02 8V1 8V2 8V3 8V4 8V5 9N 9T 9V01 9V02 9V1 9V2 9V3 9V4 9V5 10D01 10D4 10D5 10I0 10I1 10I2 10I3 10I4 10V1 10V2 11D3 11D4 11I0 11I1 11I2 11I3 11V1 11V2 12D01 12D4 12D5 12D6 12I0 12I1 12I2 12I3 12V1 12V2'.split(' '));
 const clean = (x,n=150) => typeof x==='string' ? x.trim().slice(0,n) : '';
-const safe = x => /^[=+@\-\t\r]/.test(String(x)) ? "'"+x : x;
 const norm = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
 const a1 = title => "'"+title.replace(/'/g,"''")+"'";
 
@@ -41,19 +40,21 @@ async function writeToTemplate(sheets, spreadsheetId, target, d) {
       String(r[5]||'').trim()===d.ngaySinh.slice(0,4);
   });
   if(existing)return {duplicate:true};
-  let index=-1;
+  // Chèn dòng mới và ghi dữ liệu trong CÙNG một batchUpdate (nguyên tử),
+  // nên nhiều người gửi cùng lúc không thể ghi đè lên nhau.
+  let index=note;
   for(let i=header+1;i<note;i++)if(!clean(rows[i]?.[1])){index=i;break;}
-  if(index<0){
-    // Insert a row immediately before the note. Never append below the note or overwrite it.
-    index=note;
-    await sheets.spreadsheets.batchUpdate({spreadsheetId,requestBody:{requests:[{
-      insertDimension:{range:{sheetId:target.id,dimension:'ROWS',startIndex:index,endIndex:index+1},inheritFromBefore:true}
-    }]}});
-  }
-  const sequence=Math.max(0,...occupied.map(i=>Number(rows[i]?.[0])||0))+1;
   const [year,month,day]=d.ngaySinh.split('-').map(Number);
-  const values=[sequence,safe(d.hoTen),d.gioiTinh,day,month,year,'',d.lop,safe(d.email),safe(d.sdt),d.ngonNgu==='Tiếng Việt'?'X':'',d.ngonNgu==='Tiếng Anh'?'X':''];
-  await sheets.spreadsheets.values.update({spreadsheetId,range:`${a1(target.title)}!A${index+1}:L${index+1}`,valueInputOption:'RAW',requestBody:{values:[values]}});
+  const cell=v=>({userEnteredValue:typeof v==='number'?{numberValue:v}:{stringValue:v}});
+  const values=[
+    {userEnteredValue:{formulaValue:`=ROW()-${header+1}`}}, // STT tự đánh số
+    ...[d.hoTen,d.gioiTinh,day,month,year,'',d.lop,d.email,d.sdt,
+      d.ngonNgu==='Tiếng Việt'?'X':'',d.ngonNgu==='Tiếng Anh'?'X':''].map(cell)
+  ];
+  await sheets.spreadsheets.batchUpdate({spreadsheetId,requestBody:{requests:[
+    {insertDimension:{range:{sheetId:target.id,dimension:'ROWS',startIndex:index,endIndex:index+1},inheritFromBefore:index>header+1}},
+    {updateCells:{start:{sheetId:target.id,rowIndex:index,columnIndex:0},rows:[{values}],fields:'userEnteredValue'}}
+  ]}});
   return {duplicate:false};
 }
 
