@@ -42,6 +42,12 @@ input:focus-visible,button:focus-visible,.choices input:focus-visible+span{outli
 #submit:disabled{opacity:.65;cursor:wait}
 #error{color:#ffc4ce;font-weight:650}
 
+.dob{position:relative}#dob{padding-right:56px}
+.dob span{position:absolute;right:20px;top:14px;pointer-events:none}
+#dobPick{position:absolute;right:4px;top:0;width:52px;padding:0;opacity:0;cursor:pointer}
+#dobPick::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.dob:focus-within span{outline:2px solid var(--focus);border-radius:6px}
+
 /* Liquid Glass (gentpan/liquidglass, MIT) */
 .lg-ready .choices.lg-source{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);opacity:0}
 lg-segmented{display:flex;width:100%;--lg-radius:999px;--lg-radius-sm:999px;--lg-track:rgba(225,235,255,.16);--lg-surface:rgba(167,130,245,.34);--lg-accent:#fff;--lg-text-muted:#f7f5ff;--lg-focus:#e4c4ff}
@@ -66,7 +72,7 @@ lg-segmented>.lg-seg__option,.choices span{border:1px solid var(--rim);border-ra
 <main><form id="form"><h2>Thông tin học sinh</h2><div class="group">
 <div class="wide"><label for="name">Họ và tên <b>*</b></label><input id="name" name="hoTen" required maxlength="100" autocomplete="name"></div>
 <fieldset><legend>Giới tính <b>*</b></legend><div class="choices"><label><input type="radio" name="gioiTinh" value="Nam" required><span>Nam</span></label><label><input type="radio" name="gioiTinh" value="Nữ"><span>Nữ</span></label></div></fieldset>
-<div><label for="dob">Ngày sinh <b>*</b></label><input type="date" id="dob" name="ngaySinh" required></div>
+<div><label for="dob">Ngày sinh <b>*</b></label><div class="dob"><input type="text" id="dob" placeholder="dd/mm/yyyy" inputmode="numeric" maxlength="10" autocomplete="bday" required><span aria-hidden="true">📅</span><input type="date" id="dobPick" aria-label="Chọn ngày sinh trên lịch" min="2000-01-01"></div><input type="hidden" id="dobValue" name="ngaySinh"></div>
 <div class="wide"><label for="classToggle">Lớp <b>*</b></label><button type="button" id="classToggle" aria-expanded="false" aria-controls="classPanel">Chọn lớp</button><div id="classPanel" hidden><input id="classSearch" placeholder="Tìm lớp, ví dụ: 10I" aria-label="Tìm lớp" autocomplete="off"><div id="classList"></div></div><input type="hidden" id="classValue" name="lop"></div></div>
 <h2>Thông tin liên hệ</h2><div class="group"><div class="wide"><label for="email">Email phụ huynh (hoặc học sinh)</label><input type="email" id="email" name="email"></div><div class="wide"><label for="phone">SĐT liên hệ phụ huynh (hoặc học sinh)</label><input type="tel" id="phone" name="sdt" inputmode="numeric" pattern="0[0-9]{9}" title="10 chữ số, bắt đầu bằng 0"></div></div>
 <div id="boards" hidden><h2>Bảng thi</h2><div class="group"><p class="wide" id="boardB">Bảng B: Kỹ năng số</p><fieldset class="wide" id="boardCD"><legend>Chọn 1 hoặc cả 2 bảng <b>*</b></legend><div class="choices"><label><input type="checkbox" name="bang" value="C"><span>Bảng C: Tin học ứng dụng</span></label><label><input type="checkbox" name="bang" value="D"><span>Bảng D: Năng lực trí tuệ nhân tạo</span></label></div></fieldset></div></div>
@@ -82,6 +88,28 @@ function close(){ $('classPanel').hidden=true;$('classToggle').setAttribute('ari
 function selectClass(value){$('classValue').value=value;$('classToggle').textContent=value||'Chọn lớp';const senior=parseInt(value,10)>=10;$('boards').hidden=!value;$('boardB').hidden=senior;$('boardCD').hidden=!senior;if(!senior)document.querySelectorAll('[name=bang]').forEach(x=>x.checked=false);$('error').textContent='';close()}
 function render(){const query=$('classSearch').value.replace(/\s/g,'').toUpperCase();const found=classes.filter(x=>x.startsWith(query));const list=$('classList');list.replaceChildren();for(const value of found){const b=document.createElement('button');b.type='button';b.textContent=value;b.setAttribute('aria-pressed',String(value===$('classValue').value));b.addEventListener('click',()=>{selectClass(value);$('classToggle').focus()});list.appendChild(b)}if(!found.length){const p=document.createElement('p');p.textContent='Không tìm thấy lớp.';list.appendChild(p)}}
 $('classToggle').addEventListener('click',()=>{if(!$('classPanel').hidden){close();return}$('classPanel').hidden=false;$('classToggle').setAttribute('aria-expanded','true');$('classSearch').value='';render();$('classSearch').focus()});$('classSearch').addEventListener('input',render);$('classSearch').addEventListener('keydown',e=>{if(e.key==='Escape'){close();$('classToggle').focus()}if(e.key==='Enter'){e.preventDefault();const first=$('classList').querySelector('button');if(first)first.click()}});document.addEventListener('click',e=>{if(!e.target.closest('#classPanel,#classToggle'))close()});
+const dob=$('dob'),pick=$('dobPick'),dobValue=$('dobValue');
+const now=new Date();pick.max=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+function checkDob(){
+  const m=dob.value.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  let iso='';
+  if(m){const v=m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');const d=new Date(v+'T00:00:00Z');
+    if(!isNaN(d)&&d.toISOString().slice(0,10)===v&&v>=pick.min&&v<=pick.max)iso=v}
+  dobValue.value=pick.value=iso;
+  dob.setCustomValidity(!dob.value||iso?'':'Nhập ngày sinh đúng dạng dd/mm/yyyy.');
+}
+dob.addEventListener('input',e=>{
+  // tự chèn dấu / khi gõ liền số; giữ nguyên nếu người dùng tự gõ /
+  if(e.inputType==='insertText'&&dob.selectionStart===dob.value.length){
+    if(/^\d{2}$|^\d{1,2}\/\d{2}$/.test(dob.value))dob.value+='/';
+    dob.value=dob.value.replace('//','/');
+  }else if(/^\d{8}$/.test(dob.value))dob.value=dob.value.replace(/(\d{2})(\d{2})/,'$1/$2/');
+  checkDob();
+});
+dob.addEventListener('blur',()=>{dob.value=dob.value.replace(/\b(\d)\//g,'0$1/');checkDob()});
+pick.addEventListener('click',()=>{try{pick.showPicker()}catch{}});
+pick.addEventListener('change',()=>{dob.value=pick.value?pick.value.split('-').reverse().join('/'):'';checkDob()});
+$('form').addEventListener('reset',()=>setTimeout(checkDob));
 $('form').addEventListener('submit',async e=>{
   e.preventDefault();
   const fd=new FormData($('form'));
