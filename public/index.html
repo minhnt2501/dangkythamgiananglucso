@@ -141,6 +141,21 @@ input:focus-visible,button:focus-visible,.choices input:focus-visible+span{outli
 .lg-enhanced #submit.lg-native-hidden{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;clip-path:inset(50%)!important}
 .lg-enhanced lg-button#glassSubmit[aria-disabled="true"]{opacity:.6;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.lg-enhanced lg-segmented,.lg-enhanced lg-button{transition:none!important}}
+
+/* V22.1: stable liquid segmented controls, no overlapping component text */
+.choices{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px!important;padding:5px!important;min-height:56px;border-radius:999px!important;background:linear-gradient(150deg,rgba(225,240,255,.16),rgba(190,215,255,.07))!important;border:1px solid rgba(240,247,255,.37)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 5px 15px rgba(0,8,36,.13)!important}
+.choices label{display:block!important;min-width:0!important;margin:0!important;position:relative;cursor:pointer}
+.choices label span{width:100%;min-height:44px;display:flex!important;align-items:center;justify-content:center;white-space:normal;text-align:center;line-height:1.25;padding:8px 10px;border-radius:999px!important;background:transparent!important;color:#fff!important;font-weight:650!important;border:1px solid transparent!important;box-shadow:none!important;text-shadow:none!important;transition:background .2s,box-shadow .2s}
+.choices label:hover span{background:rgba(255,255,255,.13)!important}
+.choices input:checked+span,.choices label:hover input:checked+span{background:linear-gradient(145deg,rgba(129,76,235,.96),rgba(55,5,163,.96))!important;color:#fff!important;border:1px solid rgba(234,207,255,.57)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.48),0 0 12px rgba(127,76,245,.33)!important}
+.choices input:focus-visible+span{outline:2px solid #e4c4ff!important;outline-offset:2px!important}
+/* Picker: compact, aligned, with a subtle glass panel instead of an opaque purple box */
+#classPanel{background:linear-gradient(145deg,rgba(23,33,82,.88),rgba(37,34,91,.83))!important;border:1px solid rgba(231,240,255,.33)!important;border-radius:22px!important;padding:12px!important;box-shadow:0 14px 32px rgba(3,9,35,.22)!important}
+#classList{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(76px,1fr))!important;gap:8px!important;max-height:225px!important;overflow-y:auto!important;overflow-x:hidden!important;padding:4px!important;scrollbar-width:thin;scrollbar-color:rgba(210,218,245,.42) transparent}
+#classList button{min-width:0!important;min-height:42px!important;padding:6px 4px!important;border-radius:999px!important;font-size:.88rem!important;font-weight:650!important;white-space:nowrap!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.28),0 2px 6px rgba(0,0,0,.08)!important}
+#classList button[aria-pressed=true]{background:linear-gradient(145deg,#7939e7,#3905a4)!important;color:white!important}
+#classSearch{height:46px!important;border-radius:15px!important}
+@media(max-width:520px){#classList{grid-template-columns:repeat(auto-fill,minmax(66px,1fr))!important}.choices label span{font-size:.88rem!important}}
 </style></head><body>
 <video id="videoBg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="/background.mp4" type="video/mp4"></video>
 <div id="videoStatus" role="status" hidden></div>
@@ -202,45 +217,5 @@ $('form').addEventListener('submit',async e=>{
   document.addEventListener('visibilitychange',syncVideo);
   syncVideo();
 })();
-</script><script type="module">
-// Progressive enhancement: the original native controls remain the fallback.
-try {
-  await import('https://liquidglass.dev/lib/components.js');
-  await Promise.all(['lg-segmented','lg-button'].map(tag=>customElements.whenDefined(tag)));
-  const form=document.getElementById('form');
-  // Only radio groups are upgraded. Checkbox groups retain independent multi-selection.
-  for (const group of form.querySelectorAll('.choices')) {
-    const radios=[...group.querySelectorAll('input[type="radio"]')];
-    if (!radios.length) continue;
-    const wrap=document.createElement('div');wrap.className='lg-segment-wrap';
-    const glass=document.createElement('lg-segmented');
-    glass.setAttribute('label',group.closest('fieldset')?.querySelector('legend')?.textContent?.replace('*','').trim()||'Lựa chọn');
-    for(const radio of radios){
-      const btn=document.createElement('button');btn.type='button';btn.value=radio.value;
-      btn.textContent=radio.closest('label')?.querySelector('span')?.textContent||radio.value;
-      glass.appendChild(btn);
-    }
-    const selected=radios.find(r=>r.checked);
-    if(selected)glass.value=selected.value;
-    glass.addEventListener('change',e=>{
-      const value=e.detail?.value??glass.value;
-      const radio=radios.find(r=>r.value===value);
-      if(radio){radio.checked=true;radio.dispatchEvent(new Event('change',{bubbles:true}));}
-    });
-    radios.forEach(r=>r.addEventListener('change',()=>{if(r.checked&&glass.value!==r.value)glass.value=r.value;}));
-    group.insertAdjacentElement('afterend',wrap);wrap.appendChild(glass);group.classList.add('lg-native-hidden');
-    form.addEventListener('reset',()=>queueMicrotask(()=>{glass.value='';}));
-  }
-  const submit=document.getElementById('submit');
-  const glassSubmit=document.createElement('lg-button');glassSubmit.id='glassSubmit';glassSubmit.setAttribute('tone','tinted');glassSubmit.textContent='Gửi đăng ký';
-  submit.insertAdjacentElement('afterend',glassSubmit);
-  glassSubmit.addEventListener('click',()=>{if(!submit.disabled)form.requestSubmit(submit)});
-  const sync=()=>{glassSubmit.textContent=submit.textContent;glassSubmit.setAttribute('aria-disabled',String(submit.disabled));};
-  new MutationObserver(sync).observe(submit,{attributes:true,childList:true,characterData:true,subtree:true});sync();
-  submit.classList.add('lg-native-hidden');
-  document.documentElement.classList.add('lg-enhanced');
-} catch (error) {
-  console.warn('Liquid Glass unavailable; native controls remain active.',error);
-}
 </script>
 </body></html>
