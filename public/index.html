@@ -4,7 +4,7 @@
 :root{--ink:#fff;--focus:#e4c4ff;--rim:rgba(255,255,255,.34);--shine:inset 1.5px 1.5px 1px -.5px rgba(255,255,255,.75),inset -1px -1px 1px -.5px rgba(255,255,255,.45),inset 0 0 14px rgba(255,255,255,.09)}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink)}
-body{margin:0;min-height:100vh;padding:24px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px;align-items:start;background:#0a1030 url(/background.webp) center/cover fixed;text-shadow:0 1px 6px rgba(0,0,20,.55)}
+body{margin:0;min-height:100vh;padding:24px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px;align-items:start;background:linear-gradient(rgba(5,10,35,.2),rgba(5,10,35,.2)) fixed,url(/background.webp) center/cover fixed #0a1030;text-shadow:0 1px 6px rgba(0,0,20,.55)}
 
 /* Hai khung kính lớn: thân trong, viền khúc xạ sáng */
 header,main{position:relative;border:1px solid var(--rim);border-radius:36px;box-shadow:var(--shine),0 24px 60px rgba(0,3,25,.35)}
@@ -54,6 +54,10 @@ input:focus-visible,button:focus-visible,.choices input:focus-visible+span{outli
 #result{margin-top:0}#result:focus{outline:none}
 dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;line-height:1.5}dt{opacity:.8}dd{margin:0;font-weight:650;overflow-wrap:anywhere}
 
+/* panel trong như lg-panel: blur 2px, phủ mỏng, không viền dày */
+header::before,main::before{background:rgba(8,14,45,.38);-webkit-backdrop-filter:blur(2px) saturate(1.4);backdrop-filter:blur(2px) saturate(1.4)}
+header::after,main::after{content:none}
+
 /* Liquid Glass (gentpan/liquidglass, MIT) */
 .lg-ready .choices.lg-source{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);opacity:0}
 lg-segmented{display:flex;width:100%;--lg-radius:999px;--lg-radius-sm:999px;--lg-track:rgba(225,235,255,.16);--lg-surface:rgba(167,130,245,.34);--lg-accent:#fff;--lg-text-muted:#f7f5ff;--lg-focus:#e4c4ff}
@@ -73,7 +77,6 @@ input:not([type=radio]):not([type=checkbox]),#classToggle{box-shadow:inset 0 2px
 #classToggle{display:flex;justify-content:space-between;align-items:center}#classToggle::after{content:"▾"}
 /* nút gửi vàng đặc */
 #submit,lg-button .lg-button__el{background:linear-gradient(#ffda55,#febc00)!important;color:#22006e;text-shadow:none;box-shadow:var(--shine),0 8px 24px rgba(254,188,0,.4)}
-header::before{background:rgba(8,14,45,.42)}
 .logo{display:block;width:100%;max-width:340px;height:auto;margin:0 0 32px;filter:drop-shadow(0 1px 6px rgba(0,0,20,.55))}
 @media(max-width:820px){.logo{max-width:230px;margin-bottom:12px}}
 @media(max-width:820px){header{padding:14px 18px}header h1{margin-bottom:4px;font-size:1.8rem}header p{margin:4px 0 0;font-size:.875rem}header p.phu{font-size:.78rem;line-height:1.4}}
