@@ -98,10 +98,20 @@ b,#error{color:#b00028}
 #classList button[aria-pressed=true],#gradeList button[aria-pressed=true],.choices input:checked+span{background:#272a66;color:#fff}
 lg-segmented{--lg-track:rgba(39,42,102,.12);--lg-surface:#272a66;--lg-accent:#fff;--lg-text-muted:#14183a;--lg-focus:#5b2fc0}
 lg-segmented:not(.unset)>.lg-seg__option[aria-checked="true"]{background:#272a66}
-/* desktop: thẻ tiêu đề nhỏ bên trái, form hẹp bên phải, chừa ảnh ở giữa */
-@media(min-width:821px){body{grid-template-columns:minmax(0,340px) minmax(0,490px);justify-content:space-between}
-header{height:auto;align-self:start;padding:28px;border-radius:28px}header h1{font-size:2.6rem;margin-bottom:8px}header p{margin:8px 0 0;font-size:.92rem}.logo{max-width:250px;margin-bottom:18px}
-main{padding:32px;border-radius:28px}}
+/* desktop: một cột kính liền mạch bên phải, ảnh trường để thoáng */
+@media(min-width:821px){
+body{display:grid;grid-template-columns:1fr 480px;grid-template-rows:auto 1fr;gap:0;padding:0 24px}
+header,main{grid-column:2;border:0;box-shadow:none}
+header::after,main::after{content:none}
+header{position:relative;top:0;height:auto;margin-top:12px;padding:18px 32px 0;border-radius:28px 28px 0 0}
+main{margin-bottom:12px;padding:12px 32px 18px;border-radius:0 0 28px 28px}
+.logo{max-width:230px;margin:0 0 14px}header h1{font-size:2.2rem;margin-bottom:4px}
+header p{margin:4px 0 0;font-size:.88rem;line-height:1.45;max-width:none}
+header p.phu{padding-bottom:16px;border-bottom:1px solid var(--rim)}
+h2{margin:14px 0 8px;font-size:1.1rem}.group{gap:12px}label,legend{margin-bottom:5px}
+input:not([type=radio]):not([type=checkbox]),#classToggle{height:46px}
+#submit,lg-button{margin-top:12px}
+}
 </style>
 </head><body>
 
