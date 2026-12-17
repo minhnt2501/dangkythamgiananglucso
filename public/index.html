@@ -83,27 +83,12 @@ input:not([type=radio]):not([type=checkbox]),#classToggle{box-shadow:inset 0 2px
 @media(max-width:520px){.group{grid-template-columns:1fr}}
 @media(prefers-reduced-transparency:reduce){header,main,#classPanel{background:#1c2c58}}
 
-/* giao diện kính sáng */
-:root{--ink:#14183a;--focus:#5b2fc0;--rim:rgba(20,30,80,.18);--shine:inset 0 1px 0 rgba(255,255,255,.9)}
-html{color-scheme:light}
-body{text-shadow:none;background:url(/background.webp) center/cover fixed #dfe8ef}
-header::before,main::before{background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(4px) saturate(1.5);backdrop-filter:blur(4px) saturate(1.5)}
-header,main{border-color:rgba(255,255,255,.8)}
-.logo{filter:none}
-input:not([type=radio]):not([type=checkbox]),#classToggle{background:rgba(255,255,255,.82);border-color:var(--rim);box-shadow:none}
-input::placeholder{color:#5c607c}
-b,#error{color:#b00028}
-#classPanel{background:rgba(255,255,255,.92)}
-#classList button,#gradeList button,.choices span,lg-segmented>.lg-seg__option{background:#fff;border-color:var(--rim);box-shadow:0 2px 8px rgba(10,20,60,.1)}
-#classList button[aria-pressed=true],#gradeList button[aria-pressed=true],.choices input:checked+span{background:#272a66;color:#fff}
-lg-segmented{--lg-track:rgba(39,42,102,.12);--lg-surface:#272a66;--lg-accent:#fff;--lg-text-muted:#14183a;--lg-focus:#5b2fc0}
-lg-segmented:not(.unset)>.lg-seg__option[aria-checked="true"]{background:#272a66}
 /* desktop: form là chính, nằm giữa */
 @media(min-width:821px){
 body{display:grid;grid-template-columns:minmax(0,760px);justify-content:center;align-content:center;gap:0;padding:20px 24px}
 header,main{border:0;box-shadow:none}
 header::after,main::after{content:none}
-header::before,main::before{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(7px) saturate(1.5);backdrop-filter:blur(7px) saturate(1.5)}
+header,main{text-shadow:0 1px 6px rgba(0,0,20,.7)}
 header{position:relative;top:0;height:auto;align-items:center;text-align:center;padding:22px 40px 0;border-radius:32px 32px 0 0}
 main{padding:14px 40px 24px;border-radius:0 0 32px 32px}
 .logo{max-width:250px;margin:0 0 10px}header h1{font-size:2.3rem;margin-bottom:2px}
