@@ -82,6 +82,22 @@ input:not([type=radio]):not([type=checkbox]),#classToggle{box-shadow:inset 0 2px
 @media(max-width:820px){header{padding:14px 18px}header h1{margin-bottom:4px;font-size:1.8rem}header p{margin:4px 0 0;font-size:.875rem}header p.phu{font-size:.78rem;line-height:1.4}}
 @media(max-width:520px){.group{grid-template-columns:1fr}}
 @media(prefers-reduced-transparency:reduce){header,main,#classPanel{background:#1c2c58}}
+
+/* giao diện kính sáng */
+:root{--ink:#14183a;--focus:#5b2fc0;--rim:rgba(20,30,80,.18);--shine:inset 0 1px 0 rgba(255,255,255,.9)}
+html{color-scheme:light}
+body{text-shadow:none;background:url(/background.webp) center/cover fixed #dfe8ef}
+header::before,main::before{background:rgba(255,255,255,.68);-webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6)}
+header,main{border-color:rgba(255,255,255,.8)}
+.logo{filter:none}
+input:not([type=radio]):not([type=checkbox]),#classToggle{background:rgba(255,255,255,.82);border-color:var(--rim);box-shadow:none}
+input::placeholder{color:#5c607c}
+b,#error{color:#b00028}
+#classPanel{background:rgba(255,255,255,.92)}
+#classList button,#gradeList button,.choices span,lg-segmented>.lg-seg__option{background:#fff;border-color:var(--rim);box-shadow:0 2px 8px rgba(10,20,60,.1)}
+#classList button[aria-pressed=true],#gradeList button[aria-pressed=true],.choices input:checked+span{background:#272a66;color:#fff}
+lg-segmented{--lg-track:rgba(39,42,102,.12);--lg-surface:#272a66;--lg-accent:#fff;--lg-text-muted:#14183a;--lg-focus:#5b2fc0}
+lg-segmented:not(.unset)>.lg-seg__option[aria-checked="true"]{background:#272a66}
 </style>
 </head><body>
 
