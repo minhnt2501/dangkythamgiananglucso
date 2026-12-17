@@ -98,19 +98,21 @@ b,#error{color:#b00028}
 #classList button[aria-pressed=true],#gradeList button[aria-pressed=true],.choices input:checked+span{background:#272a66;color:#fff}
 lg-segmented{--lg-track:rgba(39,42,102,.12);--lg-surface:#272a66;--lg-accent:#fff;--lg-text-muted:#14183a;--lg-focus:#5b2fc0}
 lg-segmented:not(.unset)>.lg-seg__option[aria-checked="true"]{background:#272a66}
-/* desktop: một cột kính liền mạch bên phải, ảnh trường để thoáng */
+/* desktop: form là chính, nằm giữa */
 @media(min-width:821px){
-body{display:grid;grid-template-columns:1fr 480px;grid-template-rows:auto 1fr;gap:0;padding:0 24px}
-header,main{grid-column:2;border:0;box-shadow:none}
+body{display:grid;grid-template-columns:minmax(0,760px);justify-content:center;align-content:center;gap:0;padding:20px 24px}
+header,main{border:0;box-shadow:none}
 header::after,main::after{content:none}
-header{position:relative;top:0;height:auto;margin-top:12px;padding:18px 32px 0;border-radius:28px 28px 0 0}
-main{margin-bottom:12px;padding:12px 32px 18px;border-radius:0 0 28px 28px}
-.logo{max-width:230px;margin:0 0 14px}header h1{font-size:2.2rem;margin-bottom:4px}
-header p{margin:4px 0 0;font-size:.88rem;line-height:1.45;max-width:none}
-header p.phu{padding-bottom:16px;border-bottom:1px solid var(--rim)}
-h2{margin:14px 0 8px;font-size:1.1rem}.group{gap:12px}label,legend{margin-bottom:5px}
-input:not([type=radio]):not([type=checkbox]),#classToggle{height:46px}
-#submit,lg-button{margin-top:12px}
+header::before,main::before{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(7px) saturate(1.5);backdrop-filter:blur(7px) saturate(1.5)}
+header{position:relative;top:0;height:auto;align-items:center;text-align:center;padding:22px 40px 0;border-radius:32px 32px 0 0}
+main{padding:14px 40px 24px;border-radius:0 0 32px 32px}
+.logo{max-width:250px;margin:0 0 10px}header h1{font-size:2.3rem;margin-bottom:2px}
+header p{margin:3px 0 0;font-size:.9rem;line-height:1.45;max-width:62ch}
+header p.phu{width:100%;max-width:none;padding-bottom:14px;border-bottom:1px solid var(--rim)}
+h2{margin:14px 0 8px;font-size:1.15rem}.group{gap:12px 16px}label,legend{margin-bottom:5px}
+.group>.wide:has(#email),.group>.wide:has(#phone){grid-column:auto}
+input:not([type=radio]):not([type=checkbox]),#classToggle{height:48px}
+#submit,lg-button{margin-top:16px}
 }
 </style>
 </head><body>
