@@ -104,8 +104,12 @@ input:not([type=radio]):not([type=checkbox]),#classToggle{height:48px}
 /* logo trắng, không khung */
 .logo-glass{width:fit-content;max-width:100%;margin:0 auto 14px}
 .logo-glass .logo{width:260px;max-width:100%;margin:0;padding:0;border-radius:0;background:none;box-shadow:none;filter:brightness(0) invert(1) drop-shadow(0 1px 4px rgba(0,0,20,.45))}
+#loading{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(8,14,45,.75);font-weight:650;text-align:center;padding:24px}
+#loading i{width:48px;height:48px;border-radius:50%;border:5px solid rgba(255,255,255,.3);border-top-color:#febc00;animation:quay .8s linear infinite}
+@keyframes quay{to{transform:rotate(360deg)}}
 </style>
 </head><body>
+<div id="loading" role="status" hidden><i></i>Đang đăng ký, vui lòng không tải lại trang…</div>
 
 <header><div class="logo-glass"><img class="logo" src="/logo.webp" width="900" height="176" alt="Trường THCS &amp; THPT Lương Thế Vinh"></div><h1>Năng lực số</h1><p>Đăng ký học sinh THCS và THPT tham gia Vòng 1</p><p class="phu">Phong trào học tập nâng cao năng lực số cho học sinh phổ thông thành phố Hà Nội theo đánh giá chuẩn quốc tế, năm học 2026 - 2027</p></header>
 <main><form id="form"><h2>Thông tin học sinh</h2><div class="group">
@@ -176,14 +180,14 @@ $('form').addEventListener('submit',async e=>{
   data.bang=fd.getAll('bang');
   if(!data.lop){$('error').textContent='Vui lòng chọn lớp.';missing($('classToggle'),$('classToggle'));return}
   if(parseInt(data.lop,10)>=10&&!data.bang.length){$('error').textContent='Vui lòng chọn ít nhất một bảng thi.';missing($('boardCD'),document.querySelector('[name=bang]'));return}
-  const btn=$('submit');btn.disabled=true;btn.textContent='Đang gửi…';$('error').textContent='';
+  const btn=$('submit');btn.disabled=true;btn.textContent='Đang gửi…';$('error').textContent='';$('loading').hidden=false;
   try{
     const response=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
     const result=await response.json();
     if(!response.ok||!result.ok)throw new Error(result.error||'Không thể lưu đăng ký.');
     $('form').reset();selectClass('');showDone(data,result);
   }catch(err){$('error').textContent='Chưa gửi được. '+(err.message||'Vui lòng thử lại.');}
-  finally{btn.disabled=false;btn.textContent='Gửi đăng ký'}
+  finally{$('loading').hidden=true;btn.disabled=false;btn.textContent='Gửi đăng ký'}
 });
 })();
 </script>
